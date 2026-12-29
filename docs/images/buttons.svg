@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 28 1300 1052" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" text-anchor="middle">
+  <title>리모컨 버튼 기능 / Remote buttons</title>
+  <rect x="150" y="28" width="1300" height="1052" rx="24" fill="#f4f6f8"/>
+  <rect x="610" y="68" width="380" height="204" rx="36" fill="#fff" stroke="#c9d3e6" stroke-width="4"/>
+  <path d="M800 111 L820 151 H780 Z" fill="#2f62d9" transform="translate(0 -9)"/>
+  <text x="800" y="200" font-size="40" font-weight="600" fill="#1c2333">다음 편</text>
+  <text x="800" y="244" font-size="30" fill="#5a6478">Next episode</text>
+  <rect x="190" y="324" width="380" height="204" rx="36" fill="#fff" stroke="#c9d3e6" stroke-width="4"/>
+  <path d="M397 366 V408 L363 387 Z" fill="#2f62d9" transform="translate(0 -9)"/>
+  <text x="380" y="456" font-size="40" font-weight="600" fill="#1c2333">10초 뒤로</text>
+  <text x="380" y="500" font-size="30" fill="#5a6478">Back 10 s</text>
+  <rect x="610" y="324" width="380" height="204" rx="36" fill="#fff" stroke="#c9d3e6" stroke-width="4"/>
+  <path d="M800 366 a19 19 0 1 1 -.1 0 Z" fill="#2f62d9" transform="translate(0 -9)"/>
+  <text x="800" y="456" font-size="40" font-weight="600" fill="#1c2333">재생 / 멈춤</text>
+  <text x="800" y="500" font-size="30" fill="#5a6478">Play / Pause</text>
+  <rect x="1030" y="324" width="380" height="204" rx="36" fill="#fff" stroke="#c9d3e6" stroke-width="4"/>
+  <path d="M1204 366 V408 L1238 387 Z" fill="#2f62d9" transform="translate(0 -9)"/>
+  <text x="1220" y="456" font-size="40" font-weight="600" fill="#1c2333">10초 앞으로</text>
+  <text x="1220" y="500" font-size="30" fill="#5a6478">Forward 10 s</text>
+  <rect x="610" y="580" width="380" height="204" rx="36" fill="#fff" stroke="#c9d3e6" stroke-width="4"/>
+  <path d="M780 624 H820 L800 664 Z" fill="#2f62d9" transform="translate(0 -9)"/>
+  <text x="800" y="712" font-size="40" font-weight="600" fill="#1c2333">오프닝 건너뛰기</text>
+  <text x="800" y="756" font-size="30" fill="#5a6478">Skip intro</text>
+  <rect x="610" y="836" width="380" height="204" rx="36" fill="#fff" stroke="#c9d3e6" stroke-width="4"/>
+  <path d="M789 871 h22 l5 8 h8 a5 5 0 0 1 5 5 v30 a5 5 0 0 1 -5 5 h-48 a5 5 0 0 1 -5 -5 v-30 a5 5 0 0 1 5 -5 h8 Z" fill="#2f62d9"/><circle cx="800" cy="897" r="10" fill="none" stroke="#fff" stroke-width="6"/>
+  <text x="800" y="968" font-size="40" font-weight="600" fill="#1c2333">영상 화면으로 가기</text>
+  <text x="800" y="1012" font-size="30" fill="#5a6478">Go to video</text>
+</svg>
