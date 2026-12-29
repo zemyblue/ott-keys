@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "OTT Keys",
+  "version": "0.4.0",
+  "description": "다른 앱을 쓰는 중에도 넷플릭스, 유튜브, 티빙, 디즈니+ 재생을 키로 조작합니다.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApxAAIW0y6FVE0FTrnDm9ZyaSeTzG8D5ZWVCGC9fqWKDWFF+WYlHvDaaJuqljIbZlEuD1pT1YZI1xkqvtB/IVCvN1nJLNH5msriTCsTyL2G3kAnJ3dponY6MWE/hImopmJ5PorgKXGYQubaiDNu93MyOYkCbXhP541E5SpZYrLLGa98P9eLrlMNZBKttX4h6qgD/mcPSIGmirjentXglHbXec63d4FuNHIbi3Wq/zNPP+66kDlNk/DcXSSzEjO+uqJMz9jvdGd3PwaGHOZBoIQd3tt4YCfgt9wLI5nzzY8jImAFbNwYqeeimV69eC7LR1OteJ9A48Tf0M7XijkwEDfwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "storage", "nativeMessaging", "alarms"],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "https://www.youtube.com/*",
+    "https://www.tving.com/*",
+    "https://www.disneyplus.com/*"
+  ],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }, "default_title": "OTT Keys: 누르면 단축키 설정을 엽니다" },
+  "commands": {
+    "seek-back": { "suggested_key": { "default": "Ctrl+Shift+7" }, "global": true, "description": "10초 뒤로" },
+    "seek-forward": { "suggested_key": { "default": "Ctrl+Shift+8" }, "global": true, "description": "10초 앞으로" },
+    "next-episode": { "suggested_key": { "default": "Ctrl+Shift+9" }, "global": true, "description": "다음 편" },
+    "skip-intro": { "suggested_key": { "default": "Ctrl+Shift+0" }, "global": true, "description": "오프닝 건너뛰기" },
+    "play-pause": { "global": true, "description": "재생 / 멈춤" },
+    "volume-down": { "global": true, "description": "영상 소리 줄이기" },
+    "volume-up": { "global": true, "description": "영상 소리 키우기" },
+    "mute": { "global": true, "description": "영상 음소거" },
+    "show-video": { "global": true, "description": "영상 화면으로 가기" }
+  }
+}

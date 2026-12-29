@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTT Keys 설계</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--sub:#5e646e;--line:#dcdeda;--ok:#1f7a45;--okbg:#e2f2e8;--wait:#8a5a00;--waitbg:#fbefd5;--no:#6a6f78;--nobg:#ececec;--key:#26303c}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#eceef0;--sub:#a5abb4;--line:#353a40;--ok:#8bd8a8;--okbg:#1d3a29;--wait:#f0c26a;--waitbg:#3d3118;--no:#a5abb4;--nobg:#2c3035;--key:#3a4653}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:980px;margin:auto;padding:40px 20px 80px}h1{font-size:30px;margin:0 0 6px}h2{font-size:21px;margin:44px 0 12px}p{margin:8px 0}.sub{color:var(--sub)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}th{color:var(--sub);font-weight:600;font-size:14px}
+.t{display:inline-block;border-radius:5px;padding:1px 8px;font-size:13px;font-weight:600;white-space:nowrap}.ok{color:var(--ok);background:var(--okbg)}.wait{color:var(--wait);background:var(--waitbg)}.no{color:var(--no);background:var(--nobg)}
+kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card);white-space:nowrap}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.flow div{flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.flow b{display:block}.flow span{font-size:14px;color:var(--sub)}
+.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.pads section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.pads h3{margin:0 0 6px;font-size:17px}.pads p{font-size:15px}
+svg{width:100%;height:auto;max-width:460px;display:block;margin:auto}svg text{font:600 13px -apple-system,"Apple SD Gothic Neo",sans-serif;fill:#fff;text-anchor:middle}
+a{color:inherit}
+</style></head><body><main>
+<h1>OTT Keys 설계</h1>
+<p class="sub">2026-12-29 · 다른 앱에서 일하는 중에도 재생 중인 영상을 키로 조작하기</p>
+<p>가능합니다. 크롬 확장 프로그램이 전역 단축키를 받아 영상 탭을 직접 조작합니다. 크롬을 앞으로 가져오지 않고, 마우스도 움직이지 않습니다. 매크로 키보드는 그 단축키를 눌러 주는 역할만 하므로 어떤 것이든 쓸 수 있습니다.</p>
+
+<h2>사이트에 원래 있는 단축키</h2>
+<p class="sub">모두 크롬이 앞에 있을 때만 듣습니다. "없음"은 공식 안내에 적혀 있지 않다는 뜻입니다.</p>
+<div class="wrap"><table>
+<tr><th>기능</th><th>넷플릭스</th><th>유튜브</th><th>티빙</th><th>디즈니+</th></tr>
+<tr><td>10초 이동</td><td><kbd>←</kbd> <kbd>→</kbd></td><td><kbd>J</kbd> <kbd>L</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td><td><kbd>←</kbd> <kbd>→</kbd> (언론 기사)</td></tr>
+<tr><td>다음 편</td><td>없음</td><td><kbd>Shift+N</kbd></td><td>없음</td><td>없음, 화면 버튼만</td></tr>
+<tr><td>오프닝 건너뛰기</td><td><kbd>S</kbd></td><td>기능 없음</td><td>없음, 화면 버튼만</td><td><kbd>S</kbd>라는 글이 하나 있으나 확인 못 함</td></tr>
+<tr><td>재생 / 멈춤</td><td><kbd>Space</kbd></td><td><kbd>K</kbd></td><td><kbd>Space</kbd></td><td><kbd>Space</kbd> (언론 기사)</td></tr>
+<tr><td>소리 / 음소거</td><td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>M</kbd></td><td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>M</kbd></td><td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>M</kbd></td><td>음소거 <kbd>M</kbd> (언론 기사)</td></tr>
+</table></div>
+<p class="sub">출처: <a href="https://help.netflix.com/en/node/24855">넷플릭스</a>, <a href="https://support.google.com/youtube/answer/7631406?hl=en">유튜브</a>, <a href="https://tving.notion.site/PC-UI-b8d5a9e0c5614419b02c1757665393fb">티빙 (2021년 공지)</a>, <a href="https://help.disneyplus.com/en-GB/article/disneyplus-en-id-player-controls">디즈니+ 공식 (키 안내 없음)</a>, <a href="https://androidcentral.com/how-use-keyboard-shortcuts-disney-plus">디즈니+ 기사</a></p>
+
+<h2>동작 구조</h2>
+<div class="flow">
+<div><b>1. 키 누름</b><span>맥 키보드, 데크핸드, 새 키패드. 모두 같은 단축키를 보냅니다.</span></div>
+<div><b>2. 크롬 전역 단축키</b><span>어느 앱이 앞에 있어도 크롬이 받습니다.</span></div>
+<div><b>3. 탭 고르기</b><span>소리 나는 영상 탭. 모두 멈춰 있으면 마지막에 재생한 탭, 그다음은 최근에 본 탭.</span></div>
+<div><b>4. 탭 안에서 실행</b><span>플레이어 기능을 부르거나 화면의 버튼을 누릅니다.</span></div>
+</div>
+<p>키 입력을 흉내 내지 않습니다. 지금 쓰는 앱에 글자가 잘못 들어갈 일이 없고, 단축키가 없는 "다음 편"도 버튼을 직접 눌러 해결합니다.</p>
+
+<h2>사이트별 조작 방법과 확인 상태</h2>
+<div class="wrap"><table>
+<tr><th>사이트</th><th>10초 이동</th><th>다음 편</th><th>오프닝 건너뛰기</th><th>확인</th></tr>
+<tr><td>유튜브</td><td>플레이어 기능</td><td>플레이어 기능</td><td>해당 없음</td><td><span class="t ok">실제 사이트에서 됨</span></td></tr>
+<tr><td>넷플릭스</td><td>플레이어 기능 (직접 바꾸면 오류가 난다는 보고가 있음)</td><td>조작 막대를 띄운 뒤 버튼</td><td>버튼</td><td><span class="t wait">흉내 페이지만 통과</span></td></tr>
+<tr><td>티빙</td><td>영상 시간 변경</td><td>버튼</td><td>버튼</td><td><span class="t wait">흉내 페이지만 통과</span></td></tr>
+<tr><td>디즈니+</td><td>영상 시간 변경</td><td>버튼 이름으로 찾기</td><td>버튼</td><td><span class="t wait">흉내 페이지만 통과</span></td></tr>
+</table></div>
+<p>흉내 페이지는 우리 코드가 도는지만 보여 줍니다. 실제 사이트의 버튼 이름이 맞는지는 로그인한 화면에서 봐야 합니다. 사이트가 화면을 바꾸면 <code>extension/src/sites.js</code>만 고치면 됩니다.</p>
+
+<h2>단축키</h2>
+<div class="wrap"><table>
+<tr><th>기능</th><th>단축키</th><th>정하는 방법</th></tr>
+<tr><td>10초 뒤로 / 앞으로</td><td><kbd>⇧⌘7</kbd> / <kbd>⇧⌘8</kbd></td><td rowspan="2">설치하면 자동</td></tr>
+<tr><td>다음 편 / 오프닝 건너뛰기</td><td><kbd>⇧⌘9</kbd> / <kbd>⇧⌘0</kbd></td></tr>
+<tr><td>재생, 영상 소리 줄이기·키우기, 음소거, 영상 화면으로 가기</td><td>비어 있음</td><td>확장 아이콘을 눌러 나오는 화면에서 직접 지정</td></tr>
+</table></div>
+<p>크롬은 전역 단축키를 네 개까지만, 맥에서는 <kbd>⇧⌘숫자</kbd>로만 자동으로 넣어 줍니다. <kbd>⇧⌘3</kbd>~<kbd>⇧⌘5</kbd>는 화면 캡처라 피했습니다. 소리는 맥 전체가 아니라 영상만 바뀝니다.</p>
+<p>전역 단축키는 다른 앱의 같은 키를 가로챕니다. 구글 문서의 목록 단축키도 <kbd>⇧⌘7</kbd>~<kbd>⇧⌘9</kbd>라서, 구글 문서에서 이 키를 쓴다면 단축키 화면에서 다른 조합으로 바꿔야 합니다.</p>
+
+<h2>리모컨 (Beauty-R1)</h2>
+<div class="wrap"><table><tr><th>▲</th><th>▼</th><th>◀</th><th>▶</th><th>OK</th><th>하트</th></tr>
+<tr><td>다음 편</td><td>오프닝 건너뛰기</td><td>10초 뒤로</td><td>10초 앞으로</td><td>재생 / 멈춤</td><td>영상 화면으로 가기</td></tr></table></div>
+<p>리모컨은 마우스를 흉내 낸 신호를 보냅니다. 크롬이 켜는 작은 맥 프로그램이 그 신호를 혼자 받아서, 커서가 움직이거나 클릭되지 않게 하고 버튼 이름만 확장에 넘깁니다. 다른 마우스와 키보드는 열지 않습니다.</p>
+<p>전체 화면은 영상에서 직접 켭니다. 작업 화면에 있을 때 하트를 누르면 영상이 있는 화면(스페이스)으로 넘어갑니다. 다른 모니터에서 일하던 중이면 영상 쪽만 넘어가고, 포커스는 일하던 앱으로 돌아옵니다.</p>
+
+<h2>키패드</h2>
+<svg viewBox="0 0 460 210" role="img" aria-label="키 다섯 개, 예비 키 하나, 노브 하나가 있는 키패드 배치 제안">
+<rect x="5" y="5" width="450" height="200" rx="16" fill="#8b939d"/>
+<g fill="#26303c"><rect x="25" y="25" width="85" height="75" rx="9"/><rect x="120" y="25" width="85" height="75" rx="9"/><rect x="215" y="25" width="85" height="75" rx="9"/><rect x="25" y="110" width="85" height="75" rx="9"/><rect x="120" y="110" width="85" height="75" rx="9"/><rect x="215" y="110" width="85" height="75" rx="9"/><circle cx="378" cy="92" r="52"/></g>
+<text x="67" y="67">10초 뒤로</text><text x="162" y="67">재생/멈춤</text><text x="257" y="67">10초 앞으로</text><text x="67" y="152">예비</text><text x="162" y="147">오프닝</text><text x="162" y="163">건너뛰기</text><text x="257" y="152">다음 편</text><text x="378" y="88">영상 소리</text><text x="378" y="106">누르면 음소거</text></svg>
+<div class="pads">
+<section><h3>1. 데크핸드 (먼저 추천)</h3><p>만들 것이 없습니다. 설정에서 키에 "Mac 단축키"를 고르고 <code>cmd+shift+8</code>처럼 적습니다. 지금 F1~F3은 쓰는 중이라 자리가 적습니다.</p></section>
+<section><h3>2. 새 무선 키패드 (그다음 추천)</h3><p>꼭 필요한 키 5개, 예비 키 1개, 노브 하나. 화면 없이 블루투스 키보드로 만듭니다. 맥 쪽 프로그램은 필요 없습니다.</p></section>
+<section><h3>3. 파는 매크로 키패드</h3><p>단축키를 저장할 수 있는 USB 키패드면 됩니다. 가장 빠르지만 배치와 모양은 고르기 어렵습니다.</p></section>
+</div>
+<p><b>화면은 빼는 것을 권합니다.</b> 영상이 이미 모니터에 보이고, 상태를 표시하려면 맥에서 키패드로 정보를 보내는 길을 따로 만들어야 하며, 배터리도 많이 씁니다.</p>
+<p><b>무선은 화면이 없으면 어렵지 않습니다.</b> 키패드가 블루투스 키보드로 연결되어 같은 단축키만 보내면 됩니다. 저전력이 중요하므로 nRF52840 보드를 첫 후보로, 익숙한 ESP32-S3를 두 번째 후보로 둡니다. 배터리 시간은 아직 재지 않았습니다.</p>
+<p>키패드는 넷플릭스, 티빙, 디즈니+가 실제로 되는 것을 본 뒤에 시작합니다. 며칠 써 보면 필요한 키 수도 정해집니다.</p>
+
+<h2>한계</h2>
+<ul><li>크롬이 켜져 있어야 합니다. 사파리와 TV 앱은 조작하지 못합니다.</li><li>오프닝 건너뛰기는 그 버튼이 화면에 떠 있는 동안에만 됩니다.</li><li>사이트가 화면을 바꾸면 다음 편과 건너뛰기가 멈출 수 있습니다.</li></ul>
+</main></body></html>
