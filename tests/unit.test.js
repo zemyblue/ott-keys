@@ -26,6 +26,12 @@ test('재생 화면만 고른다', () => {
   assert.equal(siteForUrl('https://www.netflix.com/browse'), null);
   assert.equal(siteForUrl('https://www.tving.com/player/E1').id, Site.TVING);
   assert.equal(siteForUrl('https://www.disneyplus.com/ko-kr/play/abc').id, Site.DISNEY);
+  assert.equal(siteForUrl('https://www.wavve.com/player/stream/vod?contentid=C1').id, Site.WAVVE);
+  assert.equal(siteForUrl('https://www.wavve.com/player/live?channelid=K01').id, Site.WAVVE);
+  assert.equal(siteForUrl('https://www.wavve.com/player/vod?programid=C1'), null); // 작품 소개 화면
+  assert.equal(siteForUrl('https://www.coupangplay.com/play/abc').id, Site.COUPANG);
+  assert.equal(siteForUrl('https://www.coupangplay.com/en/play/abc/episode').id, Site.COUPANG);
+  assert.equal(siteForUrl('https://www.coupangplay.com/content/abc'), null);
   assert.equal(siteForUrl('https://www.youtube.com/'), null);
   assert.equal(siteForUrl(undefined), null);
 });
@@ -51,6 +57,12 @@ test('다음 편 이름: 비슷한 다른 말은 고르지 않는다', () => {
   const label = new RegExp(SITES.find((s) => s.id === Site.DISNEY).buttons[Action.NEXT_EPISODE].label, 'i');
   for (const yes of ['다음 화', '다음 회차', '다음화 보기', '다음 에피소드', 'Next Episode']) assert.match(yes, label);
   for (const no of ['다음 화면', '다음 회원', '다음 편성표', '다음']) assert.doesNotMatch(no, label);
+});
+
+test('웨이브: 자동재생 닫기를 다음 편으로 알지 않는다', () => {
+  const label = new RegExp(SITES.find((s) => s.id === Site.WAVVE).buttons[Action.NEXT_EPISODE].label, 'i');
+  for (const yes of ['다음회차(shift+n)', '다음 회차 재생하기']) assert.match(yes, label);
+  for (const no of ['다음회차 자동재생 닫기', '이전회차(shift+p)']) assert.doesNotMatch(no, label);
 });
 
 test('리모컨 도우미와 확장이 같은 이름을 쓴다', () => {

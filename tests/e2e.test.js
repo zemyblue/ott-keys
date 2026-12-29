@@ -1,5 +1,5 @@
 // 진짜 크롬 엔진에 확장을 올리고 명령을 보낸다.
-// 넷플릭스, 티빙, 디즈니+는 로그인이 필요해 흉내 낸 페이지로 본다: 우리 코드의 동작만 확인하고, 실제 사이트의 버튼 이름이 맞는지는 확인하지 못한다.
+// 유튜브 말고는 로그인이 필요해 흉내 낸 페이지로 본다: 우리 코드의 동작만 확인하고, 실제 사이트의 버튼 이름이 맞는지는 확인하지 못한다.
 import assert from 'node:assert/strict';
 import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -67,6 +67,15 @@ const PAGES = {
     const skip = attach(document.querySelector('skip-overlay'), '<skip-button></skip-button>');
     attach(skip.querySelector('skip-button'), '<button>SKIP</button>').querySelector('button').onclick = () => clicked.push('skip');
     ${MEDIA}</script>`,
+  // 웨이브: 자동재생 닫기 버튼이 앞에 있고, 다음 편은 조작 막대가 나와야 켜진다.
+  'www.wavve.com': `${VIDEO}<button class="btn-stop" onclick="clicked.push('close')"><span>다음회차 자동재생 닫기</span></button>
+    <button class="btn-play-next btn-ui" title="다음회차(shift+n)" style="display:none" onclick="clicked.push('next')">다음 회차 재생하기</button>
+    <button type="button" class="opening-skip-btn" onclick="clicked.push('skip')">오프닝 건너뛰기</button>
+    <script>${MEDIA}
+    media.addEventListener('mousemove', () => { document.querySelector('.btn-play-next').style.display = 'block'; });</script>`,
+  // 쿠팡플레이: 다음 편은 button이 아니라 div다.
+  'www.coupangplay.com': `${VIDEO}<div class="nextEpisode-button" data-cy="playback-control-next-episode" role="button" onclick="clicked.push('next')"><div class="label">다음화</div></div>
+    <button onclick="clicked.push('skip')"><span>오프닝 건너뛰기</span></button><script>${MEDIA}</script>`,
 };
 
 const send = async (action) => {
@@ -117,6 +126,8 @@ for (const [name, url, hasSkip] of [
   ['넷플릭스', 'https://www.netflix.com/watch/1', false],
   ['티빙', 'https://www.tving.com/player/E1', true],
   ['디즈니+', 'https://www.disneyplus.com/ko-kr/play/a', true],
+  ['웨이브', 'https://www.wavve.com/player/stream/vod?contentid=C1', true],
+  ['쿠팡플레이', 'https://www.coupangplay.com/play/a', true],
 ]) {
   test(`${name} 흉내 페이지: 다른 탭을 보는 중에 모든 동작`, async () => {
     await new Promise((r) => setTimeout(r, NEXT_LOCK_MS)); // 앞 시험의 다음 편 잠금이 풀리기를 기다린다
@@ -235,6 +246,10 @@ test('폴더의 버전이 바뀌면 스스로 다시 불러오고 마지막 탭�
   const profile = mkdtempSync(join(tmpdir(), 'ott-keys-update-'));
   const copy = join(profile, 'extension');
   cpSync(EXTENSION, copy, { recursive: true });
+  // 옛 버전에는 없던 사이트가 새 버전에서 늘어나도 권한을 다시 묻지 않고 켜져 있어야 한다.
+  const manifest = JSON.parse(readFileSync(join(copy, 'manifest.json'), 'utf8'));
+  const added = manifest.host_permissions.at(-1);
+  writeFileSync(join(copy, 'manifest.json'), JSON.stringify({ ...manifest, host_permissions: manifest.host_permissions.slice(0, -1) }));
   const browser = await chromium.launchPersistentContext(join(profile, 'chrome'), {
     channel: 'chromium', headless: true, args: [`--disable-extensions-except=${copy}`, `--load-extension=${copy}`],
   });
@@ -250,12 +265,12 @@ test('폴더의 버전이 바뀌면 스스로 다시 불러오고 마지막 탭�
     await check(old);
     await new Promise((r) => setTimeout(r, 500));
     assert.equal(browser.serviceWorkers()[0], old); // 버전이 같으면 그대로
-    const manifest = JSON.parse(readFileSync(join(copy, 'manifest.json'), 'utf8'));
     writeFileSync(join(copy, 'manifest.json'), JSON.stringify({ ...manifest, version: '99.0.0' }));
     const reloaded = browser.waitForEvent('serviceworker', { timeout: 10000 });
     await check(old).catch(() => {});
     const fresh = await reloaded;
     assert.equal(await version(fresh), '99.0.0');
+    assert.equal(await fresh.evaluate((origin) => chrome.permissions.contains({ origins: [origin] }), added), true);
     await new Promise((r) => setTimeout(r, 300));
     assert.deepEqual(await fresh.evaluate(() => chrome.storage.session.get('lastTabId')), { lastTabId: 77 });
   } finally {

@@ -61,6 +61,27 @@ export const SITES = Object.freeze([
       [Action.SKIP_INTRO]: { selectors: ['skip-button button', 'button.skip__button'], label: SKIP_LABEL },
     },
   },
+  {
+    id: Site.WAVVE,
+    host: 'www.wavve.com',
+    watchPath: '^/player/(stream/|live|clip)', // /player/vod와 /player/movie는 작품 소개 화면이다
+    world: World.ISOLATED,
+    buttons: {
+      // '다음회차 자동재생 닫기' 버튼을 누르지 않게 이름을 좁게 잡는다.
+      [Action.NEXT_EPISODE]: { selectors: ['.btn-play-next:not(.btn-disabled)'], label: '^다음\\s*회차\\s*(\\(|재생하기)' },
+      [Action.SKIP_INTRO]: { selectors: ['.opening-skip-btn'], label: SKIP_LABEL },
+    },
+  },
+  {
+    id: Site.COUPANG,
+    host: 'www.coupangplay.com',
+    watchPath: '^(/en)?/play/',
+    world: World.ISOLATED,
+    buttons: {
+      [Action.NEXT_EPISODE]: { selectors: ['[data-cy="playback-control-next-episode"]'], label: NEXT_LABEL },
+      [Action.SKIP_INTRO]: { selectors: [], label: SKIP_LABEL }, // 고정된 이름표가 없어 글자로 찾는다
+    },
+  },
 ]);
 
 export function siteForUrl(url) {

@@ -16,6 +16,8 @@ export const Site = Object.freeze({
   YOUTUBE: 'youtube',
   TVING: 'tving',
   DISNEY: 'disney',
+  WAVVE: 'wavve',
+  COUPANG: 'coupang',
 });
 
 export const Result = Object.freeze({

@@ -5,10 +5,11 @@
 - 사이트마다 다른 것(주소, 버튼 선택자, 실행 위치)은 `extension/src/sites.js`에만 둔다. 이름은 `constants.js`의 상수를 쓴다.
 - `page.js`의 `runInPage`는 글자로 바뀌어 페이지로 간다. 바깥 변수나 import를 쓰면 안 된다. 필요한 값은 인자로 넘긴다.
 - 넷플릭스 이동은 플레이어 API로만 한다. `video.currentTime`을 바꾸면 오류 화면이 난다는 보고가 있다.
-- 디즈니+와 티빙은 `ISOLATED`에서 실행한다(닫힌 shadow root를 보는 `chrome.dom`이 거기에만 있다). 넷플릭스와 유튜브는 `MAIN`.
+- 디즈니+, 티빙, 웨이브, 쿠팡플레이는 `ISOLATED`에서 실행한다(닫힌 shadow root를 보는 `chrome.dom`이 거기에만 있다). 넷플릭스와 유튜브는 `MAIN`.
+- 웨이브 재생 화면은 `/player/stream/…`이고 플레이어 코드는 `player.wavve.com/dist/scalableplayer.lastestversion.json`이 가리키는 파일에 있다. 쿠팡플레이는 `/play/…`이고 `_next/static`의 조각에 있다. 둘 다 로그인 없이 받아 버튼 이름을 볼 수 있다(2026-12-30).
 - 크롬이 자동으로 넣어 주는 전역 단축키는 4개까지, 맥에서는 `⇧⌘숫자`뿐이다(2026-12-29 Chromium 161에서 시험: Control+Shift, Option+Shift는 비어 있게 됨).
 - 하트는 `chrome.windows.update({focused: true})`로 영상 화면(스페이스)으로 간다. 다른 모니터에서 일하던 중이면 `host/focus.swift`가 직전 앱으로 포커스를 돌려준다(앱 이름을 정해 두지 않는다). 스페이스가 다 넘어갈 때(약 0.5초 뒤) 크롬이 한 번 더 앞으로 나오므로 1.2초 동안 지켜본다. 뒤에 있는 프로그램의 `activate()`는 무시되어 앱 열기를 쓴다. 리모컨 도우미와 나눈 이유는 다시 빌드해도 입력 모니터링 권한이 풀리지 않게 하려는 것이다. 전체 화면 켜기는 넣지 않는다: 창의 `fullscreen`은 포커스를 빼앗고, 페이지의 `requestFullscreen`은 뒤에 있을 때 거절된다(2026-12-29 측정).
-- `tests/e2e.test.js`의 넷플릭스·티빙·디즈니+는 흉내 페이지다. 통과해도 실제 사이트에서 된다고 말하지 않는다. 실제 확인은 README의 표에 적는다.
+- `tests/e2e.test.js`의 유튜브 말고는 흉내 페이지다. 통과해도 실제 사이트에서 된다고 말하지 않는다. 실제 확인은 README의 표에 적는다.
 - 변경 뒤 `pnpm verify`. 커밋과 푸시는 사용자가 직접 말했을 때만.
 - 키패드는 소프트웨어가 네 사이트에서 확인된 뒤에 시작한다.
 
