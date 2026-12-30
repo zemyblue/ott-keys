@@ -2,23 +2,23 @@
 
 **전자책 넘기기와 사진 촬영용으로 파는 블루투스 리모컨(Beauty-R1)을 OTT 리모컨으로 바꾸는 프로젝트.**
 
-이 리모컨은 맥에 연결하면 마우스처럼 동작한다. OTT Keys는 버튼 신호를 읽어, 크롬에서 재생 중인 넷플릭스, 유튜브, 티빙, 디즈니+, 웨이브, 쿠팡플레이를 조작하는 명령으로 바꾼다. 크롬이 맨 앞에 있지 않아도 동작하고, 리모컨 없이 키보드 단축키로도 쓸 수 있다.
+이 리모컨은 맥에 연결하면 마우스처럼 동작한다. OTT Keys는 버튼 신호를 읽어, 크롬에서 재생 중인 Netflix, YouTube, TVING, Disney+, Wavve, Coupang Play를 조작하는 명령으로 바꾼다. 크롬이 맨 앞에 있지 않아도 동작하고, 리모컨 없이 키보드 단축키로도 쓸 수 있다.
 
 <img src="docs/images/beauty-r1.jpg" height="390" alt="시험한 블루투스 리모컨 Beauty-R1. 방향 버튼 네 개와 OK 버튼, 아래쪽에 카메라 버튼이 있다"> <img src="docs/images/buttons.svg" height="390" alt="리모컨 버튼 기능. 위: 다음 편(Next episode), 왼쪽: 10초 뒤로(Back 10 s), OK: 재생/멈춤(Play / Pause), 오른쪽: 10초 앞으로(Forward 10 s), 아래: 오프닝 건너뛰기(Skip intro), 카메라 버튼: 영상 화면으로 가기(Go to video)">
 
 | 항목 | 내용 |
 |---|---|
 | 기능 | 재생/멈춤, 10초 앞뒤로, 다음 편, 오프닝 건너뛰기, 영상 화면으로 가기. 키보드로는 소리와 음소거도 된다 |
-| 사이트 | 넷플릭스, 유튜브, 티빙, 디즈니+, 웨이브. 쿠팡플레이는 넣었지만 실제 화면에서 확인 전 |
+| 사이트 | Netflix, YouTube, TVING, Disney+, Wavve. Coupang Play는 넣었지만 실제 화면에서 확인 전 |
 | 입력 장치 | 블루투스 리모컨 Beauty-R1, 키보드 단축키 |
 | 구성 | 크롬 확장, 리모컨 신호를 읽는 맥 앱(OTT Remote), 포커스 도우미 |
 | 필요한 것 | 맥(macOS 13 이상), 구글 크롬 |
 
 - 내려받기: [최신 릴리스](https://github.com/zemyblue/ott-keys/releases/latest), 설치 방법은 [설치](#설치)
-- 시연: [유튜브 (1분 19초)](https://youtu.be/EoLNIg9TTnI), [Shorts](https://youtube.com/shorts/ogtf8x7Yyo8)
+- 시연: [YouTube (1분 19초)](https://youtu.be/EoLNIg9TTnI), [Shorts](https://youtube.com/shorts/ogtf8x7Yyo8)
 - 만든 이야기: [블로그](https://blog.naver.com/endearment/224536039894)
 
-> 개인이 만든 비공식 프로젝트입니다. 넷플릭스, 유튜브, 티빙, 디즈니+, 웨이브, 쿠팡플레이와 관계가 없으며, 각 이름은 해당 회사의 상표입니다. 사이트가 화면을 바꾸면 일부 기능이 멈출 수 있습니다. 영상을 내려받거나 광고, 복제 방지 장치를 우회하지 않습니다.
+> 개인이 만든 비공식 프로젝트입니다. Netflix, YouTube, TVING, Disney+, Wavve, Coupang Play와 관계가 없으며, 각 이름은 해당 회사의 상표입니다. 사이트가 화면을 바꾸면 일부 기능이 멈출 수 있습니다. 영상을 내려받거나 광고, 복제 방지 장치를 우회하지 않습니다.
 
 ## 리모컨 (Beauty-R1)
 
@@ -62,12 +62,12 @@
 
 | 사이트 | 상태 |
 |---|---|
-| 유튜브 | 자동 시험으로 10초 이동, 다음 영상, 재생, 소리 확인 (2026-12-29). 오프닝 건너뛰기는 없는 기능 |
-| 넷플릭스 | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
-| 디즈니+ | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
-| 티빙 | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
-| 웨이브 | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
-| 쿠팡플레이 | 흉내 페이지만 통과. 실제 확인 전 |
+| YouTube | 자동 시험으로 10초 이동, 다음 영상, 재생, 소리 확인 (2026-12-29). 오프닝 건너뛰기는 없는 기능 |
+| Netflix | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
+| Disney+ | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
+| TVING | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
+| Wavve | 직접 써 보고 됨 (2026-12-30, 버튼별 기록은 없음) |
+| Coupang Play | 흉내 페이지만 통과. 실제 확인 전 |
 
 ## 설치
 
@@ -171,7 +171,7 @@ host/install-focus.sh --remove
 ```sh
 pnpm install && pnpm exec playwright install chromium
 pnpm verify                  # 린트, 단위 시험, 리모컨 해석 시험, 흉내 페이지 시험
-node tests/live-youtube.js   # 진짜 유튜브 (수동)
+node tests/live-youtube.js   # 진짜 YouTube (수동)
 ```
 
 설계와 확인 상태는 [docs/design.md](docs/design.md)에 있다.
