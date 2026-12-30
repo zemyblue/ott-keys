@@ -44,9 +44,9 @@ a{color:inherit}
 <tr><th>사이트</th><th>10초 이동</th><th>다음 편</th><th>오프닝 건너뛰기</th><th>확인</th></tr>
 <tr><td>유튜브</td><td>플레이어 기능</td><td>플레이어 기능</td><td>해당 없음</td><td><span class="t ok">실제 사이트에서 됨</span></td></tr>
 <tr><td>넷플릭스</td><td>플레이어 기능 (직접 바꾸면 오류가 난다는 보고가 있음)</td><td>조작 막대를 띄운 뒤 버튼</td><td>버튼</td><td><span class="t ok">직접 써 보고 됨</span></td></tr>
-<tr><td>티빙</td><td>영상 시간 변경</td><td>버튼</td><td>버튼</td><td><span class="t wait">흉내 페이지만 통과</span></td></tr>
+<tr><td>티빙</td><td>영상 시간 변경</td><td>버튼</td><td>버튼</td><td><span class="t ok">직접 써 보고 됨</span></td></tr>
 <tr><td>디즈니+</td><td>영상 시간 변경</td><td>버튼 이름으로 찾기</td><td>버튼</td><td><span class="t ok">직접 써 보고 됨</span></td></tr>
-<tr><td>웨이브</td><td>영상 시간 변경</td><td>버튼</td><td>버튼</td><td><span class="t wait">흉내 페이지만 통과</span></td></tr>
+<tr><td>웨이브</td><td>영상 시간 변경</td><td>버튼</td><td>버튼</td><td><span class="t ok">직접 써 보고 됨</span></td></tr>
 <tr><td>쿠팡플레이</td><td>영상 시간 변경</td><td>버튼</td><td>버튼 이름으로 찾기</td><td><span class="t wait">흉내 페이지만 통과</span></td></tr>
 </table></div>
 <p>흉내 페이지는 우리 코드가 도는지만 보여 줍니다. 실제 사이트의 버튼 이름이 맞는지는 로그인한 화면에서 봐야 합니다. 사이트가 화면을 바꾸면 <code>extension/src/sites.js</code>만 고치면 됩니다.</p>
@@ -62,10 +62,10 @@ a{color:inherit}
 <p>전역 단축키는 다른 앱의 같은 키를 가로챕니다. 구글 문서의 목록 단축키도 <kbd>⇧⌘7</kbd>~<kbd>⇧⌘9</kbd>라서, 구글 문서에서 이 키를 쓴다면 단축키 화면에서 다른 조합으로 바꿔야 합니다.</p>
 
 <h2>리모컨 (Beauty-R1)</h2>
-<div class="wrap"><table><tr><th>▲</th><th>▼</th><th>◀</th><th>▶</th><th>OK</th><th>하트</th></tr>
+<div class="wrap"><table><tr><th>▲</th><th>▼</th><th>◀</th><th>▶</th><th>OK</th><th>카메라 버튼</th></tr>
 <tr><td>다음 편</td><td>오프닝 건너뛰기</td><td>10초 뒤로</td><td>10초 앞으로</td><td>재생 / 멈춤</td><td>영상 화면으로 가기</td></tr></table></div>
 <p>리모컨은 마우스를 흉내 낸 신호를 보냅니다. 크롬이 켜는 작은 맥 프로그램이 그 신호를 혼자 받아서, 커서가 움직이거나 클릭되지 않게 하고 버튼 이름만 확장에 넘깁니다. 다른 마우스와 키보드는 열지 않습니다.</p>
-<p>전체 화면은 영상에서 직접 켭니다. 작업 화면에 있을 때 하트를 누르면 영상이 있는 화면(스페이스)으로 넘어갑니다. 다른 모니터에서 일하던 중이면 영상 쪽만 넘어가고, 포커스는 일하던 앱으로 돌아옵니다.</p>
+<p>전체 화면은 영상에서 직접 켭니다. 작업 화면에 있을 때 카메라 버튼을 누르면 영상이 있는 화면(스페이스)으로 넘어갑니다. 다른 모니터에서 일하던 중이면 영상 쪽만 넘어가고, 포커스는 일하던 앱으로 돌아옵니다.</p>
 
 <h2>키패드</h2>
 <svg viewBox="0 0 460 210" role="img" aria-label="키 다섯 개, 예비 키 하나, 노브 하나가 있는 키패드 배치 제안">
