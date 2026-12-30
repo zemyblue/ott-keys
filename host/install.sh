@@ -30,7 +30,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
-codesign --force --sign - --identifier "$NAME" "$APP"
+codesign --force --options runtime --sign - --identifier "$NAME" "$APP"
 cat > "$HOSTS/$NAME.json" <<JSON
 {
   "name": "$NAME",
