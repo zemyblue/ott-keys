@@ -47,3 +47,12 @@
 ## 확장 배포
 
 쓰는 크롬이 이 저장소의 `extension/`을 바로 불러와 쓴다. `manifest.json`의 `version`이 바뀌면 1분 안에 저절로 적용된다(`update.js`). 그래서 `pnpm verify`가 통과한 뒤 **마지막에** 버전을 올린다. `package.json`의 버전도 같이 올린다.
+
+## 릴리스
+
+1. `pnpm verify`가 통과하고 남은 변경이 없는 `main`에서 `release/build.sh`를 실행하면 `dist/OTT-Keys-<버전>.zip`이 나온다(애플 실리콘과 인텔 겸용).
+2. `gh release create v<버전> dist/OTT-Keys-<버전>.zip`으로 올리고, 설명에 SHA-256을 적는다. 사용자가 말했을 때만.
+
+- 서명 인증서가 없어 임시 서명이다. 받은 파일의 격리 표시는 `release/install.sh`가 설치한 파일에서만 지운다.
+- `host/`의 Swift 코드를 바꿨을 때만 `release/build.sh`의 `APP_VERSION`을 올린다. 맥 앱 파일이 조금이라도 달라지면 쓰는 사람의 입력 모니터링 권한이 풀린다. Swift 컴파일러가 바뀌어도 달라질 수 있다.
+- `release/install.sh`는 `release/test.sh`(`pnpm test:release`)로 시험한다. 임시 `HOME`과 가짜 `tccutil`을 쓴다. 그대로 실행하면 쓰는 맥 앱이 바뀌고 입력 모니터링 권한이 풀린다.

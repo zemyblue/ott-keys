@@ -81,6 +81,8 @@ test('리모컨 도우미와 확장이 같은 이름을 쓴다', () => {
   assert.ok(read('install-focus.sh').includes(`NAME=${FOCUS_HOST_NAME}\n`));
   for (const b of Object.values(RemoteButton)) assert.ok(Object.values(Action).includes(REMOTE_ACTIONS[b]));
   for (const s of Object.values(RemoteState)) assert.notEqual(remoteStateLabel(s), s);
+  const packaged = read('../release/install.sh');
+  for (const line of [`EXTENSION_ID=${manifestId} `, `REMOTE_NAME=${HOST_NAME}\n`, `FOCUS_NAME=${FOCUS_HOST_NAME}\n`]) assert.ok(packaged.includes(line));
   assert.ok(read('install.sh').includes(`EXTENSION_ID=${manifestId} `));
   assert.ok(read('install.sh').includes(`NAME=${HOST_NAME}\n`));
 });

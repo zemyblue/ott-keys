@@ -9,7 +9,8 @@
     "test": "node --test tests/unit.test.js",
     "e2e": "node --test tests/e2e.test.js",
     "test:host": "host/test.sh",
-    "verify": "pnpm lint && pnpm test && pnpm test:host && pnpm e2e"
+    "test:release": "release/test.sh",
+    "verify": "pnpm lint && pnpm test && pnpm test:host && pnpm test:release && pnpm e2e"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
