@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OTT Keys",
-  "version": "0.5.0",
+  "version": "0.6.2",
   "description": "다른 앱을 쓰는 중에도 넷플릭스, 유튜브, 티빙, 디즈니+, 웨이브, 쿠팡플레이 재생을 키로 조작합니다.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApxAAIW0y6FVE0FTrnDm9ZyaSeTzG8D5ZWVCGC9fqWKDWFF+WYlHvDaaJuqljIbZlEuD1pT1YZI1xkqvtB/IVCvN1nJLNH5msriTCsTyL2G3kAnJ3dponY6MWE/hImopmJ5PorgKXGYQubaiDNu93MyOYkCbXhP541E5SpZYrLLGa98P9eLrlMNZBKttX4h6qgD/mcPSIGmirjentXglHbXec63d4FuNHIbi3Wq/zNPP+66kDlNk/DcXSSzEjO+uqJMz9jvdGd3PwaGHOZBoIQd3tt4YCfgt9wLI5nzzY8jImAFbNwYqeeimV69eC7LR1OteJ9A48Tf0M7XijkwEDfwIDAQAB",
   "minimum_chrome_version": "116",

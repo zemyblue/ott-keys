@@ -8,8 +8,9 @@ let port = null;
 /**
  * 리모컨 도우미를 켜고 버튼을 동작으로 바꿔 넘긴다. 연결되어 있는 동안 크롬이 도우미와 이 확장을 함께 살려 둔다.
  * 도우미가 없거나 꺼지면 1분마다 다시 해 본다. 단축키는 도우미 없이도 된다.
+ * 쉬던 리모컨은 첫 버튼을 연결하는 데 써 버린다. 다시 눌러도 되는 때를 알 수 있게 연결되면 onReady를 부른다.
  */
-export function startRemote(onAction) {
+export function startRemote(onAction, onReady) {
   const connect = () => {
     if (port) return;
     let lastState = null;
@@ -19,6 +20,7 @@ export function startRemote(onAction) {
         lastState = message.state;
         console.info(remoteStateLabel(message.state), message.remote);
         chrome.action.setTitle({ title: `OTT Keys: ${remoteStateLabel(message.state)}` });
+        if (message.state === RemoteState.CONNECTED) onReady();
       }
       const action = message.type === MessageType.BUTTON ? REMOTE_ACTIONS[message.button] : null;
       if (action) onAction(action);

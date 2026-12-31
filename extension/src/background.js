@@ -5,9 +5,9 @@ import { startRemote } from './remote.js';
 import { SITES, pickTab, siteForUrl } from './sites.js';
 import { startUpdateCheck } from './update.js';
 
-const { Action, Result, Site, BUTTON_WAIT_MS, LABEL_MAX, SEEK_SECONDS, VOLUME_STEP } = constants;
+const { Action, Result, Signal, Site, BUTTON_WAIT_MS, GLOW, LABEL_MAX, SEEK_SECONDS, VOLUME_STEP } = constants;
 const { NEXT_LOCK_MS, RUN_TIMEOUT_MS, actionLabel, resultLabel } = constants;
-const PAGE_CONSTANTS = { Action, Result, Site, BUTTON_WAIT_MS, LABEL_MAX, SEEK_SECONDS, VOLUME_STEP };
+const PAGE_CONSTANTS = { Action, Result, Signal, Site, BUTTON_WAIT_MS, GLOW, LABEL_MAX, SEEK_SECONDS, VOLUME_STEP };
 const LAST_TAB = 'lastTabId';
 const SHORTCUTS_URL = 'chrome://extensions/shortcuts';
 const BADGE_MS = 1500;
@@ -46,7 +46,7 @@ async function run(action) {
   const timeout = new Promise((done) => setTimeout(done, RUN_TIMEOUT_MS, [{ result: Result.ASLEEP }]));
   const [frame] = await Promise.race([script, timeout]);
   const result = frame?.result ?? Result.FAILED;
-  if (result === Result.OK) await chrome.storage.session.set({ [LAST_TAB]: tab.id });
+  if (result === Result.OK && action !== Signal.REMOTE_READY) await chrome.storage.session.set({ [LAST_TAB]: tab.id });
   return result;
 }
 
@@ -84,7 +84,7 @@ async function handle(action) {
 }
 
 chrome.commands.onCommand.addListener(handle);
-startRemote(handle);
+startRemote(handle, () => run(Signal.REMOTE_READY).catch((error) => console.error(error)));
 startUpdateCheck(LAST_TAB);
 
 // 마우스로 튼 영상도 기억한다. 그 영상을 멈춘 뒤 다시 재생할 수 있게.

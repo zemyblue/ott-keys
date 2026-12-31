@@ -7,11 +7,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
-import { Action, HOST_NAME, MessageType, NEXT_LOCK_MS, RemoteButton, Result } from '../extension/src/constants.js';
+import { Action, GLOW, HOST_NAME, MessageType, NEXT_LOCK_MS, RemoteButton, RemoteState, Result } from '../extension/src/constants.js';
 
 const EXTENSION = fileURLToPath(new URL('../extension', import.meta.url));
 let context;
-// 진짜 도우미 대신, 파일에 적힌 버튼을 보내는 가짜 도우미를 시험용 크롬 프로필에만 등록한다.
+// 진짜 도우미 대신, 파일에 적힌 메시지를 보내는 가짜 도우미를 시험용 크롬 프로필에만 등록한다.
 const PROFILE = mkdtempSync(join(tmpdir(), 'ott-keys-'));
 const PRESSED = join(PROFILE, 'pressed');
 const FAKE_HOST = `#!${process.execPath}
@@ -19,15 +19,17 @@ const fs = require('fs');
 process.stdin.on('end', () => process.exit()).resume();
 setInterval(() => {
   if (!fs.existsSync('${PRESSED}')) return;
-  const button = fs.readFileSync('${PRESSED}', 'utf8');
-  if (!button) return;
+  const message = fs.readFileSync('${PRESSED}', 'utf8');
+  if (!message) return;
   fs.rmSync('${PRESSED}');
-  const body = Buffer.from(JSON.stringify({ type: '${MessageType.BUTTON}', button, remote: 'test' }));
+  const body = Buffer.from(message);
   const size = Buffer.alloc(4);
   size.writeUInt32LE(body.length);
   process.stdout.write(Buffer.concat([size, body]));
 }, 30);
 `;
+const fromHost = (message) => writeFileSync(PRESSED, JSON.stringify({ ...message, remote: 'test' }));
+const press = (button) => fromHost({ type: MessageType.BUTTON, button });
 let worker;
 
 // 소리가 나는 60초 영상 대신, 60초 소리 파일을 만들어 video에 넣는다.
@@ -230,16 +232,55 @@ test('리모컨 버튼이 영상까지 간다', async () => {
   const page = await context.newPage();
   await page.goto('https://www.tving.com/player/E1');
   await page.waitForFunction(() => window.media.readyState > 0);
-  writeFileSync(PRESSED, RemoteButton.RIGHT);
+  press(RemoteButton.RIGHT);
   await page.waitForFunction(() => media.currentTime > 9.5, null, { timeout: 5000 });
   const other = await context.newPage(); // 다른 탭을 보고 있을 때
   const videoShown = () => worker.evaluate(async () => (await chrome.tabs.query({ url: 'https://www.tving.com/*' }))[0].active);
   assert.equal(await videoShown(), false);
-  writeFileSync(PRESSED, RemoteButton.HEART);
+  press(RemoteButton.HEART);
   for (let i = 0; i < 60 && !(await videoShown()); i++) await page.waitForTimeout(50);
   assert.equal(await videoShown(), true);
   await other.close();
   await page.close();
+});
+
+test('리모컨이 다시 연결되면 조작할 영상의 테두리만 잠깐 빛난다', async () => {
+  const open = async (url) => {
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.waitForFunction(() => window.media.readyState > 0);
+    return page;
+  };
+  const light = (page) => page.evaluate(() => {
+    const el = document.querySelector('[popover]');
+    if (!el) return null;
+    const [a, b] = [el, media].map((e) => e.getBoundingClientRect());
+    return { fits: ['x', 'y', 'width', 'height'].every((key) => Math.abs(a[key] - b[key]) < 1), top: el.matches(':popover-open'),
+      through: document.elementFromPoint(b.x + 5, b.y + 5) !== el, full: Boolean(document.fullscreenElement), paused: media.paused };
+  });
+  const connected = { type: MessageType.STATE, state: RemoteState.CONNECTED };
+  // 넷플릭스(MAIN)와 티빙(ISOLATED): 실행 위치가 다른 두 곳, 창과 전체 화면
+  for (const url of ['https://www.netflix.com/watch/1', 'https://www.tving.com/player/E1']) {
+    const other = await open('https://www.wavve.com/player/stream/vod?contentid=C1');
+    const page = await open(url);
+    assert.equal(await send(Action.PLAY_PAUSE), Result.OK);
+    await page.waitForTimeout(1500); // 크롬이 소리 나는 탭으로 표시할 시간
+    for (const full of [false, true]) {
+      if (full) {
+        await page.evaluate(() => { document.onclick = () => document.documentElement.requestFullscreen(); });
+        await page.mouse.click(5, 500);
+        await page.waitForFunction(() => document.fullscreenElement);
+      }
+      fromHost(connected);
+      await page.waitForSelector('[popover]', { state: 'attached', timeout: 3000 });
+      assert.deepEqual(await light(page), { fits: true, top: true, through: true, full, paused: false });
+      assert.equal(await light(other), null);
+      await page.waitForTimeout(GLOW.MS + 300);
+      assert.equal(await light(page), null);
+    }
+    await page.close();
+    await other.close();
+  }
 });
 
 test('폴더의 버전이 바뀌면 스스로 다시 불러오고 마지막 탭을 잊지 않는다', async () => {
