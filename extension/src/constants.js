@@ -11,6 +11,9 @@ export const Action = Object.freeze({
   SHOW_VIDEO: 'show-video',
 });
 
+/** 단축키가 아니라 확장이 스스로 하는 일. */
+export const Signal = Object.freeze({ REMOTE_READY: 'remote-ready' });
+
 export const Site = Object.freeze({
   NETFLIX: 'netflix',
   YOUTUBE: 'youtube',
@@ -39,6 +42,12 @@ export const SEEK_SECONDS = 10;
 export const VOLUME_STEP = 0.1;
 /** 조작 막대가 숨어 있으면 버튼이 아직 없다. 나타날 때까지 기다리는 시간. */
 export const BUTTON_WAIT_MS = 2000;
+/** 리모컨이 다시 연결됐을 때 영상 테두리에 도는 빛. */
+export const GLOW = Object.freeze({
+  MS: 3000,
+  COLOR: '0 170 255', // 밝은 장면에서도 보이게 하늘색보다 진하게
+  SIZE: 0.05, // 번지는 폭. 영상 높이에 대한 비율이라 큰 화면에서도 같은 느낌이다
+});
 /** 다음 편을 연달아 눌러 두 편이 넘어가지 않게, 성공한 뒤 이만큼은 다시 받지 않는다. */
 export const NEXT_LOCK_MS = 3000;
 /** 이보다 긴 글이 든 버튼은 추천 카드일 수 있어 이름으로 찾지 않는다. */

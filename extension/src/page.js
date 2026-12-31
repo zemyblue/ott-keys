@@ -3,7 +3,7 @@
  * 필요한 상수는 모두 인자(k)로 받는다.
  */
 export async function runInPage(action, site, k) {
-  const { Action, Site, Result } = k;
+  const { Action, Signal, Site, Result } = k;
   // 잠든 탭에 쌓였던 버튼이 깨어난 뒤 한꺼번에 실행되지 않게 한다.
   if (Date.now() > k.deadline) return Result.ASLEEP;
 
@@ -154,7 +154,29 @@ export async function runInPage(action, site, k) {
     }
   }
 
+  // 리모컨이 깨어난 것을 영상 테두리의 빛으로 알린다. 영상 위에 덧그릴 뿐, 클릭과 재생은 건드리지 않는다.
+  function glow() {
+    if (!video) return Result.NO_PLAYER;
+    // 가려진 탭에서는 움직임이 멈춰 있다가 나중에 열 때 뒤늦게 빛난다.
+    if (document.hidden) return Result.IGNORED;
+    const box = video.getBoundingClientRect();
+    const size = box.height * k.GLOW.SIZE;
+    const light = document.createElement('div');
+    light.popover = 'manual'; // 전체 화면 위에도 보이는 맨 위 층
+    light.style.cssText = `all: initial; position: fixed; box-sizing: border-box; pointer-events: none;
+      left: ${box.x}px; top: ${box.y}px; width: ${box.width}px; height: ${box.height}px;
+      box-shadow: inset 0 0 ${size / 6}px ${size / 30}px rgb(${k.GLOW.COLOR} / .7), inset 0 0 ${size}px ${size / 6}px rgb(${k.GLOW.COLOR} / .45)`;
+    document.documentElement.append(light);
+    light.showPopover();
+    const steps = [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }];
+    light.animate(steps, { duration: k.GLOW.MS, fill: 'both' });
+    setTimeout(() => light.remove(), k.GLOW.MS); // 도중에 탭이 가려져도 남지 않게 시간으로 지운다
+    return Result.OK;
+  }
+
   switch (action) {
+    case Signal.REMOTE_READY:
+      return glow();
     case Action.SEEK_BACK:
       return seek(-k.SEEK_SECONDS);
     case Action.SEEK_FORWARD:
